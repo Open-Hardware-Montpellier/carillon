@@ -36,3 +36,4 @@ details label{display:block;margin:.75rem 0 .3rem}
 #note-preview{overflow-wrap:anywhere}
 #local-light{align-self:center;flex:none;width:1rem;height:1rem;border-radius:50%;background:#687d68;box-shadow:0 0 .7rem currentColor;opacity:.32}
 footer{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:1.75rem 0 0;color:#aab8a7;font-size:.85rem}
+#firmware-install{margin:1rem 0;padding-bottom:1rem;border-bottom:1px solid #3c463c}#firmware-install esp-web-install-button{display:block;margin:.75rem 0}#firmware-install esp-web-install-button:not(:defined){display:none}

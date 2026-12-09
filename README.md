@@ -26,7 +26,7 @@ flowchart LR
   P -. "ESP-NOW · prévu pour les suiveurs" .-> S
 ~~~
 
-La régie peut aussi jouer comme instrument. Le rôle Principal ou Suiveur se lit et s’enregistre par USB dans **Configurer un XIAO par USB**.
+La régie peut aussi jouer comme instrument. Le rôle Principal ou Suiveur se lit et s’enregistre par USB dans **Flasher ou configurer un XIAO par USB**.
 
 ## Câbler le prototype
 
@@ -38,6 +38,10 @@ La régie peut aussi jouer comme instrument. Le rôle Principal ou Suiveur se li
 | GND commun | GND |
 
 Branchez le haut-parleur entre SPK+ et SPK−. Le prototype utilise une LiPo 1S compatible avec le chargeur intégré du XIAO. Son positif va à BAT+ et alimente aussi VIN de l’ampli à travers l’interrupteur. Le négatif est commun à BAT− et à GND. L’anneau WS2812 reste à intégrer.
+
+## Flasher depuis le navigateur
+
+Sur le PC, ouvrez [Carillon](https://ohm.libre.ovh/carillon/) dans Chrome ou Edge. Branchez le XIAO ESP32‑C3 avec un câble USB de données, coupez l’ampli, puis ouvrez **Flasher ou configurer un XIAO par USB** et cliquez sur **Flasher le XIAO**. Lors d’une mise à jour, laissez l’effacement complet décoché pour conserver le rôle du boîtier.
 
 ## Compiler le firmware
 
@@ -52,7 +56,7 @@ La commande suppose que la copie d’AMY est dans **./amy**. Le sketch inclut sa
 ## État du prototype
 
 - La sortie audio du XIAO a été testée sur le montage, avec son contrôle BLE et ses accusés.
-- Le PC et l’invité ont été vérifiés avec une liaison simulée. L’essai avec un vrai téléphone reste à faire.
+- La connexion à la régie avec un vrai téléphone invité a été testée.
 - Le rôle Suiveur démarre, mais l’échange ESP‑NOW entre deux cartes reste à valider. Sur le Principal, cette liaison est désactivée par défaut.
 - Le jeu par phrases préchargées, la lumière des boîtiers et la détection sans contact restent à intégrer.
 

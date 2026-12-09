@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carillon OHM</title>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=8">
 <script src="peerjs.min.js" defer></script>
 <script src="qrcode.min.js" defer></script>
 <script src="carillon.js?v=7" defer></script>
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
 </head>
 <body>
 <main>
@@ -123,7 +124,18 @@
     <p id="delivery" role="status"></p>
   </section>
   <details>
-    <summary>Configurer un XIAO par USB</summary>
+    <summary>Flasher ou configurer un XIAO par USB</summary>
+    <div id="firmware-install">
+      <h2>Installer le firmware</h2>
+      <p class="hint">Sur PC, branche le XIAO ESP32‑C3 avec un câble USB de données et coupe l’ampli. Ferme les moniteurs série avant le flash.</p>
+      <esp-web-install-button manifest="firmware/0.1.0/manifest.json">
+        <button class="primary" type="button" slot="activate">Flasher le XIAO</button>
+        <span slot="unsupported">Pour flasher, ouvre cette page dans Chrome ou Edge sur le PC.</span>
+        <span slot="not-allowed">Ouvre la version HTTPS de la page pour flasher.</span>
+      </esp-web-install-button>
+      <p class="hint">Pour conserver le rôle enregistré lors d’une mise à jour, laisse la case d’effacement décochée.</p>
+    </div>
+    <h2>Choisir le rôle</h2>
     <label for="role">Rôle à enregistrer</label>
     <select id="role"><option value="principal">Principal</option><option value="suiveur">Suiveur</option></select>
     <div class="actions"><button id="read-role">Lire le rôle</button><button id="save-role">Enregistrer le rôle</button></div>
@@ -137,9 +149,3 @@
 </main>
 </body>
 </html>
-
-
-
-
-
-
