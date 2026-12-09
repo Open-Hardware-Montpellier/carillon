@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;font:16px/1.45 system-ui,sans-serif;background:#141615;color:#f5f2e7}
+body{margin:0;padding:clamp(1rem,4vw,3rem)}
+main{max-width:760px;margin:auto}
+header{margin-bottom:1.6rem}
+header p{margin:0;color:#aab8a7}
+h1{font-size:clamp(3rem,9vw,5.5rem);margin:.1em 0;letter-spacing:-.07em;line-height:1}
+h2{font-size:1.28rem;margin:0 0 .75rem}
+h2 span{float:right;color:#cbe892;font-size:.95rem;font-weight:600}
+section,details{margin-bottom:1rem;padding:clamp(1rem,4vw,1.5rem);border:1px solid #3c463c;border-radius:1rem;background:#1f2420}
+p,ul{margin:.65rem 0 0}
+p:empty,ul:empty{display:none}
+.hint,p[role=status]{color:#c0c9bd;font-size:.9rem}
+.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.7rem}
+button,input,select{font:inherit;color:inherit;background:#282f29;border:1px solid #566254;border-radius:.5rem;padding:.6rem .8rem}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+.primary,#join{background:#cbe892;color:#1b230e;border-color:transparent;font-weight:650}
+input:not([type=range]){display:block;width:100%;margin-top:.3rem}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin:1.1rem 0}
+input[type=range]{display:block;width:100%;accent-color:#cbe892;margin:.5rem 0 0;padding:0}
+output{float:right}
+#instruments{list-style:none;padding:0}
+#instruments li{padding:.45rem 0;border-top:1px solid #3c463c}
+#invitation{display:flex;align-items:center;gap:1rem;margin:.75rem 0;flex-wrap:wrap}
+#qr{background:white;padding:.55rem;border-radius:.45rem}
+a{color:#d8f6a0}
+summary{cursor:pointer}
+details label{display:block;margin:.75rem 0 .3rem}
+#guest{text-align:center;margin-top:1rem}
+#light{width:min(60vw,240px);aspect-ratio:1;border-radius:50%;margin:1rem auto 1.65rem;opacity:.32;background:#6c826c;box-shadow:0 0 4rem currentColor}
+
+.music-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.75rem}
+.music-controls select{display:block;width:100%;margin-top:.3rem}
+#note-preview{overflow-wrap:anywhere}
+#local-light{align-self:center;flex:none;width:1rem;height:1rem;border-radius:50%;background:#687d68;box-shadow:0 0 .7rem currentColor;opacity:.32}
+footer{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:1.75rem 0 0;color:#aab8a7;font-size:.85rem}

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carillon OHM</title>
+<link rel="stylesheet" href="style.css?v=6">
+<script src="peerjs.min.js" defer></script>
+<script src="qrcode.min.js" defer></script>
+<script src="carillon.js?v=7" defer></script>
+</head>
+<body>
+<main>
+<header><p>Open Hardware Montpellier</p><h1>Carillon</h1></header>
+<section id="guest" hidden>
+  <div id="light" aria-hidden="true"></div>
+  <h2>Jouer dans le carillon</h2>
+  <button id="join">Activer le son et rejoindre</button>
+  <p id="guest-status" role="status">En attente.</p>
+</section>
+<div id="host" hidden>
+  <section>
+    <h2>Instruments <span id="count">0 prêts</span></h2>
+    <div class="actions">
+      <button id="local-audio" aria-pressed="false">Faire jouer cet appareil</button>
+      <span id="local-light" hidden aria-hidden="true"></span>
+      <button id="ble">Connecter le XIAO</button>
+      <button id="session">Inviter un téléphone</button>
+    </div>
+    <p id="local-status" role="status"></p><p id="ble-status" role="status"></p><p id="session-status" role="status"></p>
+    <div id="invitation" hidden>
+      <div id="qr"></div>
+      <a id="invite-link" target="_blank" rel="noopener">Ouvrir la page invité</a>
+    </div>
+    <ul id="instruments"></ul>
+  </section>
+  <section>
+    <h2>Progression</h2>
+    <div class="music-controls">
+      <label>Tonique
+        <select id="tonic">
+          <option value="60">Do</option><option value="61">Do♯ / Ré♭</option>
+          <option value="62">Ré</option><option value="63">Ré♯ / Mi♭</option>
+          <option value="64">Mi</option><option value="65">Fa</option>
+          <option value="66">Fa♯ / Sol♭</option><option value="67">Sol</option>
+          <option value="68">Sol♯ / La♭</option><option value="69">La</option>
+          <option value="70">La♯ / Si♭</option><option value="71">Si</option>
+        </select>
+      </label>
+      <label>Accord, gamme ou suite
+        <select id="harmony">
+          <optgroup label="Accords">
+            <option value="major">Accord majeur</option>
+            <option value="minor">Accord mineur</option>
+            <option value="maj7">Accord majeur 7</option>
+            <option value="min7">Accord mineur 7</option>
+            <option value="sus2">Accord suspendu (sus2)</option>
+          </optgroup>
+          <optgroup label="Modes diatoniques">
+            <option value="majorScale">Ionien · majeur</option>
+            <option value="dorian">Dorien</option>
+            <option value="phrygian">Phrygien</option>
+            <option value="lydian">Lydien</option>
+            <option value="mixolydian">Mixolydien</option>
+            <option value="minorScale">Éolien · mineur naturel</option>
+            <option value="locrian">Locrien</option>
+          </optgroup>
+          <optgroup label="Mineur mélodique et ses modes">
+            <option value="melodicMinor">Mineur mélodique (jazz)</option>
+            <option value="dorianFlat2">Dorien ♭2</option>
+            <option value="lydianAugmented">Lydien augmenté</option>
+            <option value="lydianDominant">Lydien dominant · gamme acoustique</option>
+            <option value="mixolydianFlat6">Mixolydien ♭6</option>
+            <option value="locrianNatural2">Locrien ♮2</option>
+            <option value="altered">Altéré · superlocrien</option>
+          </optgroup>
+          <optgroup label="Autres gammes à sept notes">
+            <option value="harmonicMinor">Mineur harmonique</option>
+            <option value="phrygianDominant">Phrygien dominant</option>
+            <option value="harmonicMajor">Majeur harmonique</option>
+            <option value="doubleHarmonic">Double harmonique majeur</option>
+            <option value="hungarianMinor">Mineur hongrois</option>
+          </optgroup>
+          <optgroup label="Pentatoniques et blues">
+            <option value="majorPenta">Pentatonique majeure</option>
+            <option value="minorPenta">Pentatonique mineure</option>
+            <option value="majorBlues">Blues majeur</option>
+            <option value="minorBlues">Blues mineur</option>
+          </optgroup>
+          <optgroup label="Gammes symétriques">
+            <option value="wholeTone">Gamme par tons</option>
+            <option value="diminishedHalfWhole">Diminuée · demi-ton / ton</option>
+            <option value="diminishedWholeHalf">Diminuée · ton / demi-ton</option>
+            <option value="chromatic">Chromatique</option>
+          </optgroup>
+          <optgroup label="Suites d’accords">
+            <option value="pop">Majeure · I–V–vi–IV</option>
+            <option value="minorCadence">Mineure · i–iv–V–i</option>
+          </optgroup>
+        </select>
+      </label>
+      <label>Ordre de jeu
+        <select id="motion">
+          <option value="up">Montant</option>
+          <option value="down">Descendant</option>
+          <option value="return">Aller-retour</option>
+          <option value="shuffle">Mélangé</option>
+        </select>
+      </label>
+    </div>
+    <p id="note-preview" class="hint" aria-live="polite"></p>
+    <div class="sliders">
+      <label>Tempo <output id="tempo-value">28 BPM</output><input id="tempo" type="range" min="15" max="120" value="28"></label>
+      <label>Volume <output id="volume-value">65 %</output><input id="volume" type="range" min="0" max="100" value="65"></label>
+      <label>Écho <output id="echo-value">40 %</output><input id="echo" type="range" min="0" max="100" value="40"></label>
+    </div>
+    <div class="actions">
+      <button class="primary" id="next">Jouer la suivante</button>
+      <button id="auto">Lancer le carillon</button>
+      <button id="reset">Reprendre au début</button>
+    </div>
+    <p id="playing" role="status"></p>
+    <p id="delivery" role="status"></p>
+  </section>
+  <details>
+    <summary>Configurer un XIAO par USB</summary>
+    <label for="role">Rôle à enregistrer</label>
+    <select id="role"><option value="principal">Principal</option><option value="suiveur">Suiveur</option></select>
+    <div class="actions"><button id="read-role">Lire le rôle</button><button id="save-role">Enregistrer le rôle</button></div>
+    <p id="usb-status" role="status"></p>
+  </details>
+</div>
+<footer>
+  <a href="https://github.com/Open-Hardware-Montpellier/carillon/blob/main/LICENSE">Licence MIT</a>
+  <span>Réalisé avec GPT-6.2 Sol Minimal</span>
+</footer>
+</main>
+</body>
+</html>
+
+
+
+
+
+
